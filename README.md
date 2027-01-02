@@ -13,6 +13,8 @@
 
 ## Trajtoj
 
+![visitors](https://visitor-badge.laobi.icu/badge?page_id=arasaki-sound.topalias-esperanto)
+
 -   Generi mallongan alinomon por ofte uzata komando el la historio de la ŝelo bash/zsh
 -   Statistikoj kaj analizoj pri la komanda historio
 -   Enigo kun parametroj
