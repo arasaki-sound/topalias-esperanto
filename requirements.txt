@@ -6,4 +6,5 @@
 #
 
 -i https://pypi.org/simple/
-click==7.1.2
+click>=8.0.2,<8.1.8
+setuptools>=57.4.0,<58.0.0

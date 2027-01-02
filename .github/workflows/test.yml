@@ -1,83 +1,103 @@
 name: Test
 
 on:
-  pull_request: {}
-  push:
-    branches: master
-    tags: "*"
+    pull_request: {}
+    push:
+        branches: [master]
+        tags: ["*"]
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: [3.9]
+    build:
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                python-version: [3.11]
 
-    steps:
-    - uses: actions/checkout@v2
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v2
-      with:
-        python-version: ${{ matrix.python-version }}
+        steps:
+            - uses: actions/checkout@v4
+            - name: Set up Python ${{ matrix.python-version }}
+              uses: actions/setup-python@v5
+              with:
+                  python-version: ${{ matrix.python-version }}
+                  cache: "poetry"
 
-    - name: Install poetry
-      run: |
-        curl -sSL \
-          "https://raw.githubusercontent.com/python-poetry/poetry/master/get-poetry.py" | python
+            - name: Install poetry
+              uses: snok/install-poetry@v1
+              with:
+                  version: latest
+                  virtualenvs-create: true
+                  virtualenvs-in-project: true
+                  installer-parallel: true
 
-    - name: Set up cache
-      uses: actions/cache@v2
-      with:
-        path: .venv
-        key: venv-${{ matrix.python-version }}-${{ hashFiles('poetry.lock') }}
-    - name: Install dependencies
-      run: |
-        source "$HOME/.poetry/env"
-        poetry config virtualenvs.in-project true
-        poetry install
-#        sudo apt install python3-bs4
+            - name: Add Poetry to PATH
+              run: |
+                  echo "$HOME/.local/bin" >> $GITHUB_PATH
+                  poetry --version
 
-    - name: Run checks
-      run: |
-        source "$HOME/.poetry/env"
-        export PATH="$(pwd)/.venv/bin:$PATH"
-        make test
+            - name: Load cached venv
+              id: cached-poetry-dependencies
+              uses: actions/cache@v4
+              with:
+                  path: .venv
+                  key: venv-${{ runner.os }}-${{ matrix.python-version }}-${{ hashFiles('**/poetry.lock') }}
+                  restore-keys: |
+                      venv-${{ runner.os }}-${{ matrix.python-version }}-
 
-    - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v1
-      with:
-        token: ${{ secrets.CODECOV_TOKEN }}
-        file: ./coverage.xml
+            - name: Install dependencies
+              if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
+              run: poetry install --no-interaction --no-root
 
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
+            - name: Run checks
+              run: |
+                  poetry run make test
 
-      - name: Setup Python
-        uses: actions/setup-python@v2
-        with:
-          python-version: 3.9
+            - name: Upload coverage to Codecov
+              uses: codecov/codecov-action@v4
+              with:
+                  token: ${{ secrets.CODECOV_TOKEN }}
+                  file: ./coverage.xml
+                  fail_ci_if_error: true
 
-      - name: Install dependencies with pipenv
-        run: |
-          pip install pipenv
-          pipenv install --deploy --dev
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
 
-      - run: pipenv run isort --recursive --diff .
-      - run: pipenv run black --check .
-      - run: pipenv run flake8
-#      - run: pipenv run mypy
-      - run: pipenv run pytest --cov --cov-fail-under=50
+            - name: Setup Python
+              uses: actions/setup-python@v5
+              with:
+                  python-version: 3.11
+                  cache: "pip"
 
-  docker-image:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
+            - name: Install dependencies
+              run: |
+                  python -m pip install --upgrade pip
+                  pip install black isort flake8 pytest pytest-cov
 
-      - name: Build docker image
-        run: docker build . -t topalias:test
+            - name: Run linters
+              run: |
+                  isort --check-only --profile black --settings-path setup.cfg .
+                  black --check .
+                  flake8 .
+                  pytest --cov --cov-fail-under=50
 
-      - name: Smoke test docker image
-        run: |
-          docker run --rm topalias:test
+    docker-image:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Set up Docker Buildx
+              uses: docker/setup-buildx-action@v3
+
+            - name: Build docker image
+              uses: docker/build-push-action@v5
+              with:
+                  context: .
+                  load: true
+                  tags: topalias:test
+                  cache-from: type=gha
+                  cache-to: type=gha,mode=max
+
+            - name: Smoke test docker image
+              run: |
+                  docker run --rm topalias:test
