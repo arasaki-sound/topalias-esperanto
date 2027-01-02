@@ -24,7 +24,7 @@
 
 ## Installation
 
-From [pypi.org repository](https://pypi.org/project/topalias/):
+From [pypi.org repository](https://pypi.org/project/topalias-esperanto/):
 
 ```bash
 pip3 install -U --user topalias-esperanto
