@@ -57,18 +57,18 @@ def update_version(ctx, param, value):
 
 
 def upgrade_version(ctx, param, value):
-    """Update current program version and check available online"""
+    """Ĝisdatigu la nunan programversion kaj kontrolu, kio estas disponebla rete"""
     if not value or ctx.resilient_parsing:
         return
     click.echo("topalias --upgrade")
     try:
-        # Run the command and capture the output
+        # Rulu la komandon kaj kaptu la eligon
         result = subprocess.run(['pip3', 'install', '-U', '--upgrade', 'topalias'], capture_output=True, text=True, check=True)
         click.echo(result.stdout)
     except subprocess.CalledProcessError as e:
         click.echo(f"An error occurred: {e.stderr}")
     except FileNotFoundError:
-        click.echo("The 'ls' command was not found. This example works on Unix/Linux/macOS systems.")
+        click.echo("La komando 'ls' ne estis trovita. Ĉi tiu ekzemplo funkcias en sistemoj Unix/Linux/macOS.")
     try:
         # Run the command and capture the output
         result = subprocess.run(['pipx', 'install', '--force', 'topalias'], capture_output=True, text=True, check=True)
@@ -76,7 +76,7 @@ def upgrade_version(ctx, param, value):
     except subprocess.CalledProcessError as e:
         click.echo(f"An error occurred: {e.stderr}")
     except FileNotFoundError:
-        click.echo("The 'ls' command was not found. This example works on Unix/Linux/macOS systems.")
+        click.echo("Команда «ls» не найдена. Этот пример работает в системах Unix/Linux/macOS.")
     try:
         # Run the command and capture the output
         result = subprocess.run(['poetry', 'install', 'topalias', '&&', 'poetry', 'upgrade', 'topalias'], capture_output=True, text=True, check=True)
