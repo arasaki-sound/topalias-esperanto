@@ -27,20 +27,20 @@
 From [pypi.org repository](https://pypi.org/project/topalias/):
 
 ```bash
-pip3 install -U --user topalias
+pip3 install -U --user topalias-esperanto
 ```
 
 From source:
 
 ```bash
-git clone https://github.com/CSRedRat/topalias
+git clone https://github.com/arasaki-sound/topalias-esperanto
 python3 topalias/setup.py install --user
 ```
 
 Run as python script without install:
 
 ```bash
-git clone https://github.com/CSRedRat/topalias
+git clone https://github.com/arasaki-sound/topalias-esperanto
 python3 topalias/topalias/cli.py -h
 ```
 
