@@ -11,13 +11,13 @@
 
 [topalias](https://github.com/CSRedRat/topalias) - Linux alias generator from bash/zsh command history with statistics, written on [Python](https://pypi.org/project/topalias/).
 
-## Features
+## Trajtoj
 
--   Generate short alias for popular command from bash/zsh shell history
--   Command history statistics & analytics
--   Parametrised input
--   Console help for all commands, options and arguments
--   Shell workflow hints
+-   Generi mallongan alinomon por ofte uzata komando el la historio de la ŝelo bash/zsh
+-   Statistikoj kaj analizoj pri la komanda historio
+-   Enigo kun parametroj
+-   Konzola helpo por ĉiuj komandoj, opcioj kaj argumentoj
+-   Konsiloj pri laborfluo en la ŝelo
 
 ## Installation
 
