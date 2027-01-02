@@ -52,7 +52,7 @@ setup(
     long_description_content_type="text/markdown",
     include_package_data=True,
     keywords="top bash zsh alias aliases linux python shell cli console terminal utility tool history sysadmin",
-    name="topalias",
+    name="topalias-esperanto",
     packages=find_packages(include=["topalias", "topalias.*"]),
     url="https://github.com/arasaki-sound/topalias-esperanto",
     version="4.4.0",
