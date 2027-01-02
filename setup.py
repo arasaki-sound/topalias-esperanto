@@ -17,14 +17,14 @@ requirements = [
 
 setup(
     author="Sergey Chudakov",
-    author_email="csredrat@gmail.com",
+    author_email="chudakovsergey4@gmail.com",
     python_requires=">=3.5",
     classifiers=[
         "Development Status :: 5 - Production/Stable",
         "Environment :: Console",
         "Intended Audience :: Developers",
         "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
-        "Natural Language :: English",
+        "Natural Language :: Esperanto",
         "Operating System :: POSIX",
         "Topic :: Utilities",
         "Programming Language :: Python :: 3",
@@ -40,7 +40,7 @@ setup(
         "Programming Language :: Python :: 3.14",
         "Programming Language :: Python :: 3.15",
     ],
-    description="Linux bash aliases generator",
+    description="Linux bash aliases generator Garkalschik",
     entry_points={
         "console_scripts": [
             "topalias=topalias.cli:cli",
@@ -54,7 +54,7 @@ setup(
     keywords="top bash zsh alias aliases linux python shell cli console terminal utility tool history sysadmin",
     name="topalias",
     packages=find_packages(include=["topalias", "topalias.*"]),
-    url="https://github.com/CSRedRat/topalias",
+    url="https://github.com/arasaki-sound/topalias-esperanto",
     version="4.4.0",
     zip_safe=False,
 )
