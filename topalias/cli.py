@@ -282,6 +282,12 @@ def hint() -> None:
     core.print_all_hint()
 
 
+@cli.command()
+def about() -> None:
+    """Esperanto i'm know Russian."""
+    core.print_about()
+
+
 @cli.command(name="history")
 @click.pass_context
 def top_history(ctx) -> None:

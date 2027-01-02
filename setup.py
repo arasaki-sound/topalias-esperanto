@@ -55,6 +55,6 @@ setup(
     name="topalias-esperanto",
     packages=find_packages(include=["topalias", "topalias.*"]),
     url="https://github.com/arasaki-sound/topalias-esperanto",
-    version="4.4.0",
+    version="5.5.0",
     zip_safe=False,
 )

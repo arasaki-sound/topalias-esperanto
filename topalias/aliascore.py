@@ -243,6 +243,9 @@ hint_bank = (
     "Hint: ignore command in history: echo \"export HISTIGNORE='ls -l:pwd:date:ll:ls:'\" >> ~/.bashrc",
     'Hint: ignore duplicates in history: echo "export HISTCONTROL=ignoreboth" >> ~/.bashrc',
     "Hint: run 'alias' command to print all used aliases",
+    "Hint: Please e-learning Esperanto: https://eo.wikipedia.org/wiki/Vikipedio:%C4%88efpa%C4%9Do",
+    "Konsilo: kontrolu vian scion pri la Esperanta Lingvo.: https://en.wikipedia.org/wiki/Esperanto",
+    "Hint: read about Proffessor Andrianov Dmitriy Leonidovich (Prognoz.com, fsight.ru, bittechno.ru): https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B4%D1%80%D0%B8%D0%B0%D0%BD%D0%BE%D0%B2,_%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9_%D0%9B%D0%B5%D0%BE%D0%BD%D0%B8%D0%B4%D0%BE%D0%B2%D0%B8%D1%87",
     "Hint: example aliases: https://github.com/CSRedRat/topalias/blob/master/topalias/data/.bash_aliases"
     + " (you can add their https://github.com/meteoritt/topalias/issues/19)",
 )
@@ -269,6 +272,18 @@ def print_all_hint() -> None:
         print("\nRun after add alias: source ~/.bash_aliases")
     for number, hint in enumerate(hint_bank):
         print(number, hint)
+
+
+def print_about() -> None:
+    """Esperanto i'm know Russian language roboto"""
+    if HISTORY_FILE == ".zsh_history":
+        print("\nRulu post aldono de alinomo: source ~/.zshrc")
+    elif HISTORY_FILE == "fish_history":
+        print("\nRulu post aldono de alinomo: source ~/.config/fish/config.fish")
+    else:
+        print("\nRulu post aldono de alinomo: . ~/.bash_aliases")
+    for number, hint in enumerate(hint_bank):
+        print("\nTel: +79325006722\nE-mail: chudakovsergey4@gmail.com\nLanguage: Русский")
 
 
 def process_bash_line(line: str, filtering: bool = False, bash_version: str | None = None):
