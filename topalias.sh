@@ -13,3 +13,6 @@
 python3 topalias/cli.py $@
 
 echo "Report you great ideas and any feedback: https://github.com/CSRedRat/topalias/issues/new"
+echo "Tel: +79325006722"
+echo "Bank card 2200272009681106"
+
