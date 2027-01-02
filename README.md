@@ -11,7 +11,7 @@
 
 [topalias](https://github.com/CSRedRat/topalias) - Linux alias generator from bash/zsh command history with statistics, written on [Python](https://pypi.org/project/topalias/).
 
-## Features
+## Trajtoj
 
 -   Generate short alias for popular command from bash/zsh shell history
 -   Command history statistics & analytics

@@ -53,13 +53,13 @@ bump2version = "^1.0.1"
 
 wemake-python-styleguide = "^0.15"
 flake8-pytest-style = "^1.4"
-nitpick = "^0.25"
+nitpick = "^0.29"
 
 safety = "^3.5.2"
 
 pytest = "^6.1"
 pytest-cov = "^2.10"
-pytest-randomly = "^3.4"
+pytest-randomly = "^3.10"
 coverage = "^5.5"
 
 sphinx = "^3.5"
