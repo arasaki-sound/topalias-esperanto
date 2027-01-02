@@ -1,4 +1,6 @@
-# topalias
+# topalias-esperanto
+
+![visitors](https://visitor-badge.laobi.icu/badge?page_id=arasaki-sound.topalias-esperanto)
 
 [![Test](https://github.com/meteoritt/topalias/actions/workflows/test.yml/badge.svg)](https://github.com/meteoritt/topalias/actions/workflows/test.yml)
 [![Coverage](https://coveralls.io/repos/github/meteoritt/topalias/badge.svg?branch=master)](https://coveralls.io/github/meteoritt/topalias?branch=master)
